@@ -18,6 +18,9 @@ ode = Main.seval(
     "IController, PIController, PIDController"
     + "; using OrdinaryDiffEqNonlinearSolve: NLNewton, NLAnderson, "
     "NLFunctional, NonlinearSolveAlg"
+    # Bind public threading options on OrdinaryDiffEq versions that define them.
+    + "; for option in (:Sequential, :BaseThreads, :PolyesterThreads); "
+    "if isdefined(OrdinaryDiffEq, option); @eval using OrdinaryDiffEq: $option; end; end"
     + "; end; _diffeqpy_ode"
 )
 sys.modules[__name__] = ode # mutate myself
