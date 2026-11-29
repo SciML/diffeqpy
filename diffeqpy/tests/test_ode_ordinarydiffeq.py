@@ -31,14 +31,17 @@ def test_ode_threading_options(option_name):
     algorithm = ode.ExtrapolationMidpointDeuflhard(threading=constructor())
     assert identical(algorithm.threading, upstream_constructor())
 
-    # The Polyester backend requires an additional package to run.
-    if option_name != "PolyesterThreads":
-        # Keep the RHS in Julia so worker threads can evaluate it directly.
-        rhs = jl.seval("(du, u, p, t) -> (du[1] = -u[1]; nothing)")
-        problem = ode.ODEProblem(rhs, jl.seval("[1.0]"), (0.0, 1.0))
-        solution = ode.solve(problem, algorithm, abstol=1e-8, reltol=1e-8)
-        assert solution.t[-1] == 1.0
-        assert solution.u[-1][0] == pytest.approx(exp(-1), rel=1e-6)
+    if option_name == "PolyesterThreads" and jl.seval(
+        "Base.get_extension(OrdinaryDiffEq.OrdinaryDiffEqCore, :OrdinaryDiffEqCorePolyesterExt)"
+    ) is None:
+        return
+
+    # Keep the RHS in Julia so worker threads can evaluate it directly.
+    rhs = jl.seval("(du, u, p, t) -> (du[1] = -u[1]; nothing)")
+    problem = ode.ODEProblem(rhs, jl.seval("[1.0]"), (0.0, 1.0))
+    solution = ode.solve(problem, algorithm, abstol=1e-8, reltol=1e-8)
+    assert solution.t[-1] == 1.0
+    assert solution.u[-1][0] == pytest.approx(exp(-1), rel=1e-6)
 
 
 def test_ode_sublibrary_solvers():
