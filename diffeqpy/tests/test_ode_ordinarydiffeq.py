@@ -4,6 +4,17 @@ from diffeqpy import ode
 import pytest
 
 
+def test_ode_ordinarydiffeq_core():
+    from juliacall import Main as jl
+
+    upstream = jl.seval("import OrdinaryDiffEq; OrdinaryDiffEq")
+    core = ode.OrdinaryDiffEqCore
+    assert jl.seval("===")(core, upstream.OrdinaryDiffEqCore)
+
+    controller = core.PIController(0.5, 0.4)
+    assert (controller.beta1, controller.beta2) == (0.5, 0.4)
+
+
 @pytest.mark.parametrize("option_name", ("Sequential", "BaseThreads", "PolyesterThreads"))
 def test_ode_threading_options(option_name):
     from juliacall import Main as jl
