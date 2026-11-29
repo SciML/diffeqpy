@@ -1,5 +1,33 @@
+from math import exp
+
 from diffeqpy import ode
 import pytest
+
+
+@pytest.mark.parametrize("option_name", ("Sequential", "BaseThreads", "PolyesterThreads"))
+def test_ode_threading_options(option_name):
+    from juliacall import Main as jl
+
+    upstream = jl.seval("import OrdinaryDiffEq; OrdinaryDiffEq")
+    if not jl.isdefined(upstream, jl.Symbol(option_name)):
+        pytest.skip(f"OrdinaryDiffEq does not define {option_name}")
+
+    constructor = getattr(ode, option_name)
+    upstream_constructor = getattr(upstream, option_name)
+    identical = jl.seval("===")
+    assert identical(constructor, upstream_constructor)
+
+    algorithm = ode.ExtrapolationMidpointDeuflhard(threading=constructor())
+    assert identical(algorithm.threading, upstream_constructor())
+
+    # The Polyester backend requires an additional package to run.
+    if option_name != "PolyesterThreads":
+        # Keep the RHS in Julia so worker threads can evaluate it directly.
+        rhs = jl.seval("(du, u, p, t) -> (du[1] = -u[1]; nothing)")
+        problem = ode.ODEProblem(rhs, jl.seval("[1.0]"), (0.0, 1.0))
+        solution = ode.solve(problem, algorithm, abstol=1e-8, reltol=1e-8)
+        assert solution.t[-1] == 1.0
+        assert solution.u[-1][0] == pytest.approx(exp(-1), rel=1e-6)
 
 
 def test_ode_sublibrary_solvers():
