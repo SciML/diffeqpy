@@ -14,8 +14,8 @@ from juliacall import Main
 ode = Main.seval(
     "module _diffeqpy_ode; using "
     + ", ".join(solver_packages)
-    + "; using OrdinaryDiffEq.OrdinaryDiffEqCore: CompositeAlgorithm, AutoSwitch, "
-    "IController, PIController, PIDController"
+    + "; using OrdinaryDiffEq.OrdinaryDiffEqCore: OrdinaryDiffEqCore, "
+    "CompositeAlgorithm, AutoSwitch, IController, PIController, PIDController"
     + "; using OrdinaryDiffEqNonlinearSolve: NLNewton, NLAnderson, "
     "NLFunctional, NonlinearSolveAlg"
     # Bind public threading options on OrdinaryDiffEq versions that define them.
