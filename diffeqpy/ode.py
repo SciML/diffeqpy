@@ -18,9 +18,13 @@ ode = Main.seval(
     "CompositeAlgorithm, AutoSwitch, IController, PIController, PIDController"
     + "; using OrdinaryDiffEqNonlinearSolve: NLNewton, NLAnderson, "
     "NLFunctional, NonlinearSolveAlg"
-    # Bind public threading options on OrdinaryDiffEq versions that define them.
-    + "; for option in (:Sequential, :BaseThreads, :PolyesterThreads); "
-    "if isdefined(OrdinaryDiffEq, option); @eval using OrdinaryDiffEq: $option; end; end"
+    # Also keep the qualified bindings that names can omit in some Julia versions.
+    + "; for name in union(names(OrdinaryDiffEq; all = true, imported = true), "
+    "(:ADTypes, :Sequential, :BaseThreads, :PolyesterThreads)); "
+    "if Base.isidentifier(name) && name ∉ (:eval, :include, nameof(OrdinaryDiffEq)) && "
+    "!startswith(String(name), \"#\") && !startswith(String(name), \"_\") && "
+    "isdefined(OrdinaryDiffEq, name) && !isdefined(@__MODULE__, name); "
+    "@eval using OrdinaryDiffEq: $name; end; end"
     + "; end; _diffeqpy_ode"
 )
 sys.modules[__name__] = ode # mutate myself
