@@ -4,6 +4,40 @@ from diffeqpy import ode
 import pytest
 
 
+def test_ode_preserves_ordinarydiffeq_bindings():
+    from juliacall import Main as jl
+
+    legacy_names = jl.seval(
+        """
+        [String(name) for name in union(names(OrdinaryDiffEq; all = true, imported = true),
+             (:ADTypes, :OrdinaryDiffEqCore, :Sequential, :BaseThreads, :PolyesterThreads))
+         if Base.isidentifier(name) && !startswith(String(name), "#") &&
+            !startswith(String(name), "_") && isdefined(OrdinaryDiffEq, name) &&
+            name ∉ (:eval, :include, nameof(OrdinaryDiffEq))]
+        """
+    )
+    same_binding = jl.seval(
+        "(facade, name) -> getfield(facade, Symbol(name)) === "
+        "getfield(OrdinaryDiffEq, Symbol(name))"
+    )
+
+    missing = []
+    different = []
+    for name in legacy_names:
+        if not hasattr(ode, name):
+            missing.append(name)
+        elif not same_binding(ode, name):
+            different.append(name)
+    assert not (missing or different), f"Missing bindings {missing}\nDifferent bindings {different}"
+
+
+def test_ode_adtypes():
+    from juliacall import Main as jl
+
+    autodiff = ode.ADTypes.AutoFiniteDiff()
+    assert jl.isa(autodiff, jl.OrdinaryDiffEq.ADTypes.AutoFiniteDiff)
+
+
 def test_ode_ordinarydiffeq_core():
     from juliacall import Main as jl
 
@@ -15,31 +49,43 @@ def test_ode_ordinarydiffeq_core():
     assert (controller.beta1, controller.beta2) == (0.5, 0.4)
 
 
-@pytest.mark.parametrize("option_name", ("Sequential", "BaseThreads", "PolyesterThreads"))
-def test_ode_threading_options(option_name):
+@pytest.fixture(params=("Sequential", "BaseThreads", "PolyesterThreads"))
+def threading_option(request):
     from juliacall import Main as jl
 
+    option_name = request.param
     upstream = jl.seval("import OrdinaryDiffEq; OrdinaryDiffEq")
     if not jl.isdefined(upstream, jl.Symbol(option_name)):
         pytest.skip(f"OrdinaryDiffEq does not define {option_name}")
+    return option_name, getattr(ode, option_name), getattr(upstream, option_name)
 
-    constructor = getattr(ode, option_name)
-    upstream_constructor = getattr(upstream, option_name)
+
+def test_ode_threading_options(threading_option):
+    from juliacall import Main as jl
+
+    _, constructor, upstream_constructor = threading_option
     identical = jl.seval("===")
     assert identical(constructor, upstream_constructor)
 
     algorithm = ode.ExtrapolationMidpointDeuflhard(threading=constructor())
     assert identical(algorithm.threading, upstream_constructor())
 
+
+def test_ode_threading_solve(threading_option):
+    from juliacall import Main as jl
+
+    option_name, constructor, _ = threading_option
     if option_name == "PolyesterThreads" and jl.seval(
         "Base.get_extension(OrdinaryDiffEq.OrdinaryDiffEqCore, :OrdinaryDiffEqCorePolyesterExt)"
     ) is None:
-        return
+        pytest.skip("The OrdinaryDiffEqCore Polyester extension is not loaded")
 
     # Keep the RHS in Julia so worker threads can evaluate it directly.
     rhs = jl.seval("(du, u, p, t) -> (du[1] = -u[1]; nothing)")
     problem = ode.ODEProblem(rhs, jl.seval("[1.0]"), (0.0, 1.0))
+    algorithm = ode.ExtrapolationMidpointDeuflhard(threading=constructor())
     solution = ode.solve(problem, algorithm, abstol=1e-8, reltol=1e-8)
+    assert ode.SciMLBase.successful_retcode(solution)
     assert solution.t[-1] == 1.0
     assert solution.u[-1][0] == pytest.approx(exp(-1), rel=1e-6)
 
