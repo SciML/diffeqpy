@@ -34,8 +34,12 @@ def test_ode_preserves_ordinarydiffeq_bindings():
 def test_ode_adtypes():
     from juliacall import Main as jl
 
+    upstream = jl.OrdinaryDiffEq
+    if not jl.isdefined(upstream, jl.Symbol("ADTypes")):
+        pytest.skip("OrdinaryDiffEq does not define ADTypes")
+
     autodiff = ode.ADTypes.AutoFiniteDiff()
-    assert jl.isa(autodiff, jl.OrdinaryDiffEq.ADTypes.AutoFiniteDiff)
+    assert jl.isa(autodiff, upstream.ADTypes.AutoFiniteDiff)
 
 
 def test_ode_ordinarydiffeq_core():
