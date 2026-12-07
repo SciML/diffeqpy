@@ -1,4 +1,5 @@
 from diffeqpy import ode
+from juliacall import Main as jl
 import pytest
 
 
@@ -17,6 +18,27 @@ def test_ode_sublibrary_solvers():
     assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
     sol = ode.solve(prob, ode.Tsit5(), controller=ode.PIController(0.5, 0.4))
     assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
+
+
+@pytest.mark.parametrize('name', ['Sequential', 'BaseThreads', 'PolyesterThreads'])
+def test_ode_threading_options(name):
+    assert jl.isa(getattr(ode, name)(), getattr(jl.OrdinaryDiffEqCore, name))
+
+
+def test_ode_threaded_solve():
+    prob = ode.ODEProblem(jl.seval("(u, p, t) -> -u"), 0.5, (0., 1.))
+    alg = ode.ExtrapolationMidpointDeuflhard(threading=ode.BaseThreads())
+    sol = ode.solve(prob, alg)
+    assert sol.retcode == ode.ReturnCode.Success
+    assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
+
+
+def test_ode_keeps_ordinarydiffeq_public_names():
+    missing = jl.seval(
+        "m -> [n for n in names(OrdinaryDiffEq) if isdefined(OrdinaryDiffEq, n) && "
+        "!(isdefined(m, n) && getfield(m, n) === getfield(OrdinaryDiffEq, n))]"
+    )(ode)
+    assert len(missing) == 0, missing
 
 
 def test_ode_sol_ordinarydiffeq():

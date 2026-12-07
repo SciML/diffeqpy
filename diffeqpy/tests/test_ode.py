@@ -1,4 +1,5 @@
 from .. import de
+from juliacall import Main as jl
 import pytest
 
 
@@ -17,6 +18,11 @@ def test_ode_sublibrary_solvers():
     assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
     sol = de.solve(prob, de.Tsit5(), controller=de.PIController(0.5, 0.4))
     assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
+
+
+@pytest.mark.parametrize('name', ['Sequential', 'BaseThreads', 'PolyesterThreads'])
+def test_de_threading_options(name):
+    assert jl.isa(getattr(de, name)(), getattr(jl.OrdinaryDiffEqCore, name))
 
 
 def test_ode_sol():

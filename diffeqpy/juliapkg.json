@@ -17,6 +17,10 @@
             "uuid": "6ad6398a-0878-4a85-9266-38940aa047c8",
             "version": "1, 2"
         },
+        "OrdinaryDiffEqCore": {
+            "uuid": "bbf590c4-e513-4bbe-9b18-05decba2e5d8",
+            "version": "1, 2, 3, 4"
+        },
         "OrdinaryDiffEqDefault": {
             "uuid": "50262376-6c5a-4cf5-baba-aaf4f84d72d7",
             "version": "1, 2"
