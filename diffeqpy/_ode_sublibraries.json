@@ -1,0 +1,225 @@
+{
+    "OrdinaryDiffEqAdamsBashforthMoulton": {
+        "uuid": "89bda076-bce5-4f1c-845f-551c83cdda9a",
+        "version": "1, 2",
+        "exports": [
+            "AB3", "AB4", "AB5", "ABM32", "ABM43", "ABM54", "VCAB3", "VCAB4", "VCAB5", "VCABM",
+            "VCABM3", "VCABM4", "VCABM5"
+        ]
+    },
+    "OrdinaryDiffEqBDF": {
+        "uuid": "6ad6398a-0878-4a85-9266-38940aa047c8",
+        "version": "1, 2",
+        "exports": [
+            "ABDF2", "DABDF2", "DFBDF", "DImplicitEuler", "DNordsieckBDF", "FBDF", "IMEXEuler",
+            "IMEXEulerARK", "MEBDF2", "NordsieckBDF", "QBDF", "QBDF1", "QBDF2", "QNDF", "QNDF1",
+            "QNDF2", "SBDF", "SBDF2", "SBDF3", "SBDF4"
+        ]
+    },
+    "OrdinaryDiffEqExplicitRK": {
+        "uuid": "9286f039-9fbf-40e8-bf65-aa933bdc4db0",
+        "version": "1, 2",
+        "exports": [
+            "ExplicitRK"
+        ]
+    },
+    "OrdinaryDiffEqExponentialRK": {
+        "uuid": "e0540318-69ee-4070-8777-9e2de6de23de",
+        "version": "1, 2",
+        "exports": [
+            "EPIRK4s3A", "EPIRK4s3B", "EPIRK5P1", "EPIRK5P2", "EPIRK5s3", "ETD1", "ETD2",
+            "ETDRK2", "ETDRK3", "ETDRK4", "EXPRB53s3", "Exp4", "Exprb32", "Exprb43", "Friedli",
+            "HochOst4", "LawsonEuler", "NorsettEuler"
+        ]
+    },
+    "OrdinaryDiffEqExtrapolation": {
+        "uuid": "becaefa8-8ca2-5cf9-886d-c06f3d2bd2c4",
+        "version": "1, 2",
+        "exports": [
+            "AitkenNeville", "ExtrapolationMidpointDeuflhard",
+            "ExtrapolationMidpointHairerWanner", "ImplicitDeuflhardExtrapolation",
+            "ImplicitEulerBarycentricExtrapolation", "ImplicitEulerExtrapolation",
+            "ImplicitHairerWannerExtrapolation"
+        ]
+    },
+    "OrdinaryDiffEqFIRK": {
+        "uuid": "5960d6e9-dd7a-4743-88e7-cf307b64f125",
+        "version": "1, 2",
+        "exports": [
+            "AdaptiveRadau", "GaussLegendre", "RadauIIA3", "RadauIIA5", "RadauIIA9"
+        ]
+    },
+    "OrdinaryDiffEqFeagin": {
+        "uuid": "101fe9f7-ebb6-4678-b671-3a81e7194747",
+        "version": "1, 2",
+        "exports": [
+            "Feagin10", "Feagin12", "Feagin14"
+        ]
+    },
+    "OrdinaryDiffEqFunctionMap": {
+        "uuid": "d3585ca7-f5d3-4ba6-8057-292ed1abd90f",
+        "version": "1, 2",
+        "exports": [
+            "FunctionMap"
+        ]
+    },
+    "OrdinaryDiffEqHighOrderRK": {
+        "uuid": "d28bc4f8-55e1-4f49-af69-84c1a99f0f58",
+        "version": "1, 2",
+        "exports": [
+            "DP8", "PFRK87", "TanYam7", "TsitPap8"
+        ]
+    },
+    "OrdinaryDiffEqIMEXMultistep": {
+        "uuid": "9f002381-b378-40b7-97a6-27a27c83f129",
+        "version": "1, 2",
+        "exports": [
+            "CNAB2", "CNLF2"
+        ]
+    },
+    "OrdinaryDiffEqLinear": {
+        "uuid": "521117fe-8c41-49f8-b3b6-30780b3f0fb5",
+        "version": "1, 2",
+        "exports": [
+            "CG2", "CG3", "CG4a", "CayleyEuler", "LieEuler", "LieRK4", "LinearExponential",
+            "MagnusAdapt4", "MagnusGL4", "MagnusGL6", "MagnusGL8", "MagnusGauss4",
+            "MagnusLeapfrog", "MagnusMidpoint", "MagnusNC6", "MagnusNC8", "RKMK2", "RKMK4"
+        ]
+    },
+    "OrdinaryDiffEqLowOrderRK": {
+        "uuid": "1344f307-1e59-4825-a18e-ace9aa3fa4c6",
+        "version": "1, 2",
+        "exports": [
+            "Alshina2", "Alshina3", "Alshina6", "Anas5", "AutoDP5", "BS3", "BS5", "DP5", "Euler",
+            "FRK65", "Heun", "MSRK5", "MSRK6", "Midpoint", "OwrenZen3", "OwrenZen4", "OwrenZen5",
+            "PSRK3p5q4", "PSRK3p6q5", "PSRK4p7q6", "RK4", "RKM", "RKO65", "Ralston", "Ralston4",
+            "SIR54", "SplitEuler", "Stepanov5"
+        ]
+    },
+    "OrdinaryDiffEqLowStorageRK": {
+        "uuid": "b0944070-b475-4768-8dec-fb6eb410534d",
+        "version": "1, 2, 3",
+        "exports": [
+            "AlJahdaliAdv3S113", "AlJahdaliAdv3S154", "AlJahdaliAdv3S165", "AlJahdaliAdv3S42",
+            "AlJahdaliAdv3S53", "AlJahdaliAdv3S64", "AlJahdaliAdv3S82", "AlJahdaliAdv3S85",
+            "AlJahdaliVor3S113", "AlJahdaliVor3S154", "AlJahdaliVor3S165", "AlJahdaliVor3S42",
+            "AlJahdaliVor3S53", "AlJahdaliVor3S64", "AlJahdaliVor3S82", "AlJahdaliVor3S85",
+            "CFRLDDRK64", "CKLLSRK43_2", "CKLLSRK54_3C", "CKLLSRK54_3C_3R", "CKLLSRK54_3M_3R",
+            "CKLLSRK54_3M_4R", "CKLLSRK54_3N_3R", "CKLLSRK54_3N_4R", "CKLLSRK65_4M_4R",
+            "CKLLSRK75_4M_5R", "CKLLSRK85_4C_3R", "CKLLSRK85_4FM_4R", "CKLLSRK85_4M_3R",
+            "CKLLSRK85_4P_3R", "CKLLSRK95_4C", "CKLLSRK95_4M", "CKLLSRK95_4S",
+            "CarpenterKennedy2N54", "DGLDDRK73_C", "DGLDDRK84_C", "DGLDDRK84_F", "NDBLSRK124",
+            "NDBLSRK134", "NDBLSRK144", "ORK256", "ParsaniKetchesonDeconinck3S105",
+            "ParsaniKetchesonDeconinck3S173", "ParsaniKetchesonDeconinck3S184",
+            "ParsaniKetchesonDeconinck3S205", "ParsaniKetchesonDeconinck3S32",
+            "ParsaniKetchesonDeconinck3S53", "ParsaniKetchesonDeconinck3S82",
+            "ParsaniKetchesonDeconinck3S94", "RDPK3Sp35", "RDPK3Sp49", "RDPK3Sp510",
+            "RDPK3SpFSAL35", "RDPK3SpFSAL49", "RDPK3SpFSAL510", "RK46NL", "SHLDDRK52",
+            "SHLDDRK64", "SHLDDRK_2N", "TSLDDRK74"
+        ]
+    },
+    "OrdinaryDiffEqNordsieck": {
+        "uuid": "c9986a66-5c92-4813-8696-a7ec84c806c8",
+        "version": "1, 2",
+        "exports": [
+            "AN5", "JVODE", "JVODE_Adams", "JVODE_BDF"
+        ]
+    },
+    "OrdinaryDiffEqPDIRK": {
+        "uuid": "5dd0a6cf-3d4b-4314-aa06-06d4e299bc89",
+        "version": "1, 2",
+        "exports": [
+            "PDIRK44"
+        ]
+    },
+    "OrdinaryDiffEqPRK": {
+        "uuid": "5b33eab2-c0f1-4480-b2c3-94bc1e80bda1",
+        "version": "1, 2",
+        "exports": [
+            "KuttaPRK2p5"
+        ]
+    },
+    "OrdinaryDiffEqQPRK": {
+        "uuid": "04162be5-8125-4266-98ed-640baecc6514",
+        "version": "1, 2",
+        "exports": [
+            "QPRK98"
+        ]
+    },
+    "OrdinaryDiffEqRKN": {
+        "uuid": "af6ede74-add8-4cfd-b1df-9a4dbb109d7a",
+        "version": "1, 2",
+        "exports": [
+            "DPRKN12", "DPRKN4", "DPRKN5", "DPRKN6", "DPRKN6FM", "DPRKN8", "ERKN4", "ERKN5",
+            "ERKN7", "FineRKN4", "FineRKN5", "IRKN3", "IRKN4", "Nystrom4",
+            "Nystrom4VelocityIndependent", "Nystrom5VelocityIndependent", "RKN4"
+        ]
+    },
+    "OrdinaryDiffEqRosenbrock": {
+        "uuid": "43230ef6-c299-4910-a778-202eb28ce4ce",
+        "version": "1, 2",
+        "exports": [
+            "GRK4A", "GRK4T", "HybridExplicitImplicitRK", "ROK4a", "ROS2", "ROS2PR", "ROS2S",
+            "ROS3", "ROS34PRw", "ROS34PW1a", "ROS34PW1b", "ROS34PW2", "ROS34PW3", "ROS3P",
+            "ROS3PR", "ROS3PRL", "ROS3PRL2", "Rodas23W", "Rodas3", "Rodas3P", "Rodas3d", "Rodas4",
+            "Rodas42", "Rodas4P", "Rodas4P2", "Rodas4PW", "Rodas5", "Rodas5P", "Rodas5Pe",
+            "Rodas5Pr", "Rodas6P", "Ros4LStab", "RosShamp4", "Rosenbrock23", "Rosenbrock32",
+            "RosenbrockW6S4OS", "Scholz4_7", "Tsit5DA", "Veldd4", "Velds4"
+        ]
+    },
+    "OrdinaryDiffEqSDIRK": {
+        "uuid": "2d112036-d095-4a1e-ab9a-08536f3ecdbf",
+        "version": "1, 2",
+        "exports": [
+            "ARS222", "ARS232", "ARS343", "ARS443", "BHR553", "CFNLIRK3", "Cash4",
+            "ESDIRK325L2SA", "ESDIRK436L2SA2", "ESDIRK437L2SA", "ESDIRK547L2SA2",
+            "ESDIRK54I8L2SA", "ESDIRK659L2SA", "Hairer4", "Hairer42", "IMEXSSP222", "IMEXSSP2322",
+            "IMEXSSP3332", "IMEXSSP3433", "ImplicitEuler", "ImplicitMidpoint", "KenCarp3",
+            "KenCarp4", "KenCarp47", "KenCarp5", "KenCarp58", "Kvaerno3", "Kvaerno4", "Kvaerno5",
+            "Predictor", "SDIRK2", "SDIRK22", "SFSDIRK4", "SFSDIRK5", "SFSDIRK6", "SFSDIRK7",
+            "SFSDIRK8", "SSPSDIRK2", "TRBDF2", "Trapezoid"
+        ]
+    },
+    "OrdinaryDiffEqSSPRK": {
+        "uuid": "669c94d9-1f4b-4b64-b377-1aa079aa2388",
+        "version": "1, 2",
+        "exports": [
+            "KYK2014DGSSPRK_3S2", "KYKSSPRK42", "SSPRK104", "SSPRK22", "SSPRK33", "SSPRK43",
+            "SSPRK432", "SSPRK53", "SSPRK53_2N1", "SSPRK53_2N2", "SSPRK53_H", "SSPRK54",
+            "SSPRK63", "SSPRK73", "SSPRK83", "SSPRK932", "SSPRKMSVS32", "SSPRKMSVS43", "pRRK22",
+            "pRRK33", "pRRK54"
+        ]
+    },
+    "OrdinaryDiffEqStabilizedIRK": {
+        "uuid": "e3e12d00-db14-5390-b879-ac3dd2ef6296",
+        "version": "1, 2",
+        "exports": [
+            "IRKC"
+        ]
+    },
+    "OrdinaryDiffEqStabilizedRK": {
+        "uuid": "358294b1-0aab-51c3-aafe-ad5ab194a2ad",
+        "version": "1, 2",
+        "exports": [
+            "ESERK4", "ESERK5", "RKC", "RKG1", "RKG2", "RKL1", "RKL2", "RKMC2", "ROCK2", "ROCK4",
+            "SERK2", "TSRKC2", "TSRKC3"
+        ]
+    },
+    "OrdinaryDiffEqSymplecticRK": {
+        "uuid": "fa646aed-7ef9-47eb-84c4-9443fc8cbfa8",
+        "version": "1, 2",
+        "exports": [
+            "CalvoSanz4", "CandyRoz4", "KahanLi6", "KahanLi8", "LeapfrogDriftKickDrift", "McAte2",
+            "McAte3", "McAte4", "McAte42", "McAte5", "McAte8", "PseudoVerletLeapfrog", "Ruth3",
+            "SofSpa10", "SymplecticEuler", "VelocityVerlet", "VerletLeapfrog", "Yoshida6"
+        ]
+    },
+    "OrdinaryDiffEqVerner": {
+        "uuid": "79d7bb75-1356-48c1-b8c0-6832512096c2",
+        "version": "1, 2",
+        "exports": [
+            "AutoVern6", "AutoVern7", "AutoVern8", "AutoVern9", "RKV76IIa", "Vern6", "Vern7",
+            "Vern8", "Vern9"
+        ]
+    }
+}

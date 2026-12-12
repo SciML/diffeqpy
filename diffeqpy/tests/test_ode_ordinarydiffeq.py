@@ -1,3 +1,7 @@
+import subprocess
+import sys
+from textwrap import dedent
+
 from diffeqpy import ode
 from juliacall import Main as jl
 import pytest
@@ -90,3 +94,44 @@ def test_lorenz_sol_ordinarydiffeq():
     prob = ode.ODEProblem(numba_f, u0, tspan, p)
     sol2 = ode.solve(prob)
     assert len(sol.t) == len(sol2.t)
+
+
+def test_ode_sublibraries_load_on_demand():
+    subprocess.run(
+        [sys.executable, "-c", dedent("""
+            from math import exp
+            from diffeqpy import ode
+            from juliacall import Main as jl
+
+            v7 = jl.seval("Base.pkgversion(OrdinaryDiffEq).major") == 7
+            def loaded(name):
+                return jl.seval(f'any(id -> id.name == "{name}", keys(Base.loaded_modules))')
+
+            if v7:
+                assert not loaded("OrdinaryDiffEqFIRK")
+                assert not loaded("OrdinaryDiffEqExtrapolation")
+                assert not jl.isdefined(ode, jl.Symbol("KenCarp4"))
+
+            prob = ode.ODEProblem(lambda u, p, t: -u, 0.5, (0.0, 1.0))
+
+            def check(algorithm):
+                sol = ode.solve(prob, algorithm)
+                assert sol.retcode == ode.ReturnCode.Success
+                assert sol.t[-1] == 1.0
+                assert abs(sol.u[-1] - 0.5 * exp(-1)) < 1e-3
+
+            check(ode.Tsit5())
+            if v7:
+                assert not loaded("OrdinaryDiffEqFIRK")
+                assert not loaded("OrdinaryDiffEqExtrapolation")
+
+            check(ode.RadauIIA5())
+            assert loaded("OrdinaryDiffEqFIRK")
+            if v7:
+                assert not loaded("OrdinaryDiffEqExtrapolation")
+            check(ode.KenCarp4())
+            assert loaded("OrdinaryDiffEqSDIRK")
+        """)],
+        check=True,
+        timeout=3600,
+    )

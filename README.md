@@ -31,9 +31,8 @@ To install diffeqpy, use pip:
 pip install diffeqpy
 ```
 
-and you're good! The first `from diffeqpy import de` (or `ode`) after installing
-downloads and precompiles the full Julia solver stack, which can take a while;
-later imports reuse the cache.
+The first `from diffeqpy import de` or `from diffeqpy import ode` downloads and
+precompiles the base Julia dependencies. Later imports reuse the cache.
 
 ## Colab Notebook Examples
 
@@ -59,8 +58,14 @@ sublibraries), StochasticDiffEq.jl, DelayDiffEq.jl, Sundials.jl,
 DiffEqCallbacks.jl, and ModelingToolkit.jl, while `ode` provides the
 OrdinaryDiffEq.jl solvers only. Both `de` and `ode` expose the full ODE solver
 set, e.g. `de.RadauIIA5()`, `de.KenCarp4()`, `ode.Rodas5()`, and `ode.Vern7()`.
+With OrdinaryDiffEq v7, accessing a solver loads its sublibrary if needed and
+installs it if it is missing. For example, `ode.RadauIIA5` loads
+`OrdinaryDiffEqFIRK` on first access.
 
-To use an additional Julia package that is not part of this default set, load
+Use `de.AutoSwitch` for stochastic solvers. For ODE solvers, use
+`ode.AutoSwitch` or `de.OrdinaryDiffEqCore.AutoSwitch`.
+
+To use a Julia package outside these namespaces, load
 it explicitly with `load_julia_packages` and qualify its members with the
 returned module object:
 

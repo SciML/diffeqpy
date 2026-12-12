@@ -1,14 +1,11 @@
 import sys
 from . import load_julia_packages, _ode_solver_packages
-# Match the OrdinaryDiffEq sublibrary set declared in diffeqpy/juliapkg.json.
-# OrdinaryDiffEq v7 only exports the default solvers (Tsit5, the Verns,
-# Rosenbrock23, Rodas5P, FBDF); every other algorithm lives in a solver
-# sublibrary. Build a merged module that `using`s each of them so `ode.<name>`
-# resolves for the full solver set, as it did with OrdinaryDiffEq v6.
+
 solver_packages = _ode_solver_packages()
 load_julia_packages(*solver_packages)
 from juliacall import Main
-# `using` alone does not bind names that are public but not exported.
+from ._ode_sublibraries import solver_module
+
 ode = Main.seval(
     "module _diffeqpy_ode; using "
     + ", ".join(solver_packages)
@@ -19,4 +16,4 @@ ode = Main.seval(
     "NLFunctional, NonlinearSolveAlg"
     + "; end; _diffeqpy_ode"
 )
-sys.modules[__name__] = ode # mutate myself
+sys.modules[__name__] = solver_module(ode)

@@ -1,25 +1,20 @@
 import sys
 from . import load_julia_packages, _declared_julia_packages
-# Match the package set declared in diffeqpy/juliapkg.json. DifferentialEquations.jl
-# v8 only re-exports SciMLBase + OrdinaryDiffEq, and OrdinaryDiffEq v7 only
-# exports the default solvers, so the ODE solver sublibraries and the
-# SDE/DDE/DAE/callback packages (and their exported symbols, e.g. RadauIIA5,
-# MethodOfSteps, IDA, SOSRI) are not accessible via `de.<name>` if we just take a
-# reference to DifferentialEquations. Load the full stack and build a single
-# merged module that `using`s each package, so `de.<name>` resolves uniformly
-# for everything `from diffeqpy import de` users used to get pre-v8.
 solver_packages = _declared_julia_packages()
 load_julia_packages(*solver_packages)
 from juliacall import Main
+from ._ode_sublibraries import solver_module
+
 # `using` alone does not bind names that are public but not exported.
 de = Main.seval(
     "module _diffeqpy_de; using "
     + ", ".join(solver_packages)
-    + "; using OrdinaryDiffEqCore: CompositeAlgorithm, AutoSwitch, "
+    + "; using OrdinaryDiffEqCore: CompositeAlgorithm, "
     "IController, PIController, PIDController, "
     "Sequential, BaseThreads, PolyesterThreads"
     + "; using OrdinaryDiffEqNonlinearSolve: NLNewton, NLAnderson, "
     "NLFunctional, NonlinearSolveAlg"
+    + "; using StochasticDiffEq: AutoSwitch"
     + "; end; _diffeqpy_de"
 )
 de.seval("jit(x) = typeof(x).name.wrapper(ModelingToolkit.complete(ModelingToolkit.modelingtoolkitize(x); split = false), [], x.tspan)") # kinda hackey
@@ -29,4 +24,4 @@ de.seval("""
                           ModelingToolkit.remake(prob; u0 = Float32.(prob.u0), p = Float32.(prob.p))
                       end
                       """) # kinda hackey
-sys.modules[__name__] = de # mutate myself
+sys.modules[__name__] = solver_module(de)

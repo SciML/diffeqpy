@@ -33,14 +33,10 @@ def load_julia_packages(*names):
     Load Julia packages and return references to them, automatically installing julia and
     the packages as necessary.
 
-    Packages declared in ``diffeqpy/juliapkg.json`` (the documented solver stack:
-    DifferentialEquations, OrdinaryDiffEq and its solver sublibraries,
-    StochasticDiffEq, DelayDiffEq, Sundials, DiffEqCallbacks, ModelingToolkit)
-    are installed by juliacall at import time into
-    its managed project alongside the ABI-matched PythonCall, so they should already
-    be importable here. Anything not listed there (e.g. the optional GPU backends
-    pulled in by ``diffeqpy.cuda`` / ``amdgpu`` / ``metal`` / ``oneapi``) is added
-    lazily on first use into the same managed project.
+    JuliaCall installs the base dependencies from ``diffeqpy/juliapkg.json``
+    into its managed project alongside PythonCall. Other packages are
+    added to the same project as needed. The ``de`` and ``ode`` modules
+    load their additional OrdinaryDiffEq solver sublibraries on first access.
     """
     # This is terrifying to many people. However, it seems SciML takes pragmatic approach.
     _ensure_julia_installed()
@@ -72,7 +68,7 @@ def _declared_julia_packages():
 
 
 def _ode_solver_packages():
-    """OrdinaryDiffEq.jl and its solver sublibraries declared in ``diffeqpy/juliapkg.json``."""
+    """OrdinaryDiffEq packages needed when importing ``ode``."""
     return tuple(p for p in _declared_julia_packages() if p.startswith("OrdinaryDiffEq"))
 
 
