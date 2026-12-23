@@ -1,5 +1,28 @@
 from .. import de
+from juliacall import Main as jl
 import pytest
+
+
+def test_ode_sublibrary_solvers():
+    def f(u,p,t):
+        return -u
+
+    u0 = 0.5
+    tspan = (0., 1.)
+    prob = de.ODEProblem(f, u0, tspan)
+    for alg in (de.RadauIIA5, de.KenCarp4, de.Rodas5, de.Vern7):
+        sol = de.solve(prob, alg())
+        assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
+
+    sol = de.solve(prob, de.KenCarp4(nlsolve=de.NLNewton()))
+    assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
+    sol = de.solve(prob, de.Tsit5(), controller=de.PIController(0.5, 0.4))
+    assert abs(sol.u[-1] - 0.5 * 2.718281828459045**-1) < 1e-3
+
+
+@pytest.mark.parametrize('name', ['Sequential', 'BaseThreads', 'PolyesterThreads'])
+def test_de_threading_options(name):
+    assert jl.isa(getattr(de, name)(), getattr(jl.OrdinaryDiffEqCore, name))
 
 
 def test_ode_sol():

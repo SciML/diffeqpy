@@ -61,3 +61,13 @@ def test_jit():
     assert all(
         abs(sol.u[i][j]) < float("inf") for j in range(len(u0)) for i in range(len(sol.t))
     ), "Solution contains non-finite values."
+
+
+def test_stochastic_autoswitch():
+    assert de.seval("AutoSwitch === StochasticDiffEq.AutoSwitch")
+    pair = (de.SOSRI(), de.ImplicitEM())
+    switch = de.AutoSwitch(*pair, switch_max=5)
+    prob = de.SDEProblem(lambda u, p, t: -u, lambda u, p, t: 0.0, 0.5, (0.0, 1.0))
+    sol = de.solve(prob, de.StochasticCompositeAlgorithm(pair, switch))
+    assert sol.retcode == de.ReturnCode.Success
+    assert sol.t[-1] == 1.0

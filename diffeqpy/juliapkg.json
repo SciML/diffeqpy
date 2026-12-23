@@ -9,8 +9,20 @@
             "uuid": "1dea7af3-3e70-54e6-95c3-0bf5283fa5ed",
             "version": "6, 7"
         },
+        "OrdinaryDiffEqCore": {
+            "uuid": "bbf590c4-e513-4bbe-9b18-05decba2e5d8",
+            "version": "1, 2, 3, 4"
+        },
         "OrdinaryDiffEqDefault": {
             "uuid": "50262376-6c5a-4cf5-baba-aaf4f84d72d7",
+            "version": "1, 2"
+        },
+        "OrdinaryDiffEqNonlinearSolve": {
+            "uuid": "127b3ac7-2247-4354-8eb6-78cf4e7c58e8",
+            "version": "1, 2"
+        },
+        "OrdinaryDiffEqTsit5": {
+            "uuid": "b1df2697-797e-41e3-8120-5422d3b24e4a",
             "version": "1, 2"
         },
         "StochasticDiffEq": {

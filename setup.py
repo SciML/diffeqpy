@@ -5,7 +5,7 @@ def readme():
         return f.read()
 
 setup(name='diffeqpy',
-      version='2.6.0',
+      version='2.7.0',
       description='Solving Differential Equations in Python',
       long_description=readme(),
       long_description_content_type="text/markdown",
@@ -27,6 +27,6 @@ setup(name='diffeqpy',
       license='MIT',
       packages=['diffeqpy','diffeqpy.tests'],
       python_requires='>=3.10',
-      install_requires=['juliacall>=0.9.28', 'jill'],
+      install_requires=['juliacall>=0.9.28', 'jill', 'filelock'],
       include_package_data=True,
       zip_safe=False)

@@ -1,4 +1,7 @@
+import os
 import shutil
+
+script_dir = os.path.dirname(os.path.realpath(__file__))
 
 # juliacall must be loaded after `_ensure_julia_installed()` is run,
 # so this import is in `load_julia_packages()`
@@ -30,13 +33,10 @@ def load_julia_packages(*names):
     Load Julia packages and return references to them, automatically installing julia and
     the packages as necessary.
 
-    Packages declared in ``diffeqpy/juliapkg.json`` (the documented solver stack:
-    DifferentialEquations, OrdinaryDiffEq, StochasticDiffEq, DelayDiffEq, Sundials,
-    DiffEqCallbacks, ModelingToolkit) are installed by juliacall at import time into
-    its managed project alongside the ABI-matched PythonCall, so they should already
-    be importable here. Anything not listed there (e.g. the optional GPU backends
-    pulled in by ``diffeqpy.cuda`` / ``amdgpu`` / ``metal`` / ``oneapi``) is added
-    lazily on first use into the same managed project.
+    JuliaCall installs the base dependencies from ``diffeqpy/juliapkg.json``
+    into its managed project alongside PythonCall. Other packages are
+    added to the same project as needed. The ``de`` and ``ode`` modules
+    load their additional OrdinaryDiffEq solver sublibraries on first access.
     """
     # This is terrifying to many people. However, it seems SciML takes pragmatic approach.
     _ensure_julia_installed()
@@ -60,12 +60,21 @@ def load_julia_packages(*names):
     return Main.seval(script)
 
 
+def _declared_julia_packages():
+    """Names of the Julia packages declared in ``diffeqpy/juliapkg.json``."""
+    import json
+    with open(os.path.join(script_dir, "juliapkg.json")) as f:
+        return tuple(json.load(f)["packages"])
+
+
+def _ode_solver_packages():
+    """OrdinaryDiffEq packages needed when importing ``ode``."""
+    return tuple(p for p in _declared_julia_packages() if p.startswith("OrdinaryDiffEq"))
+
 
 # Deprecated (julia and packages now auto-install)
-import os
 import subprocess
 import sys
-script_dir = os.path.dirname(os.path.realpath(__file__))
 
 def install(*, confirm=False):
     """
